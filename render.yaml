@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: jobsearch-api
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: |
+      cd api
+      npm install
+      npx prisma generate
+    startCommand: |
+      cd api
+      node src/index.js
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PORT
+        value: 4000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: STORAGE_PROVIDER
+        value: local
+      - key: PUBLIC_BASE_URL
+        fromService:
+          type: web
+          name: jobsearch-api
+          property: url
